@@ -45,8 +45,9 @@ archives are "not signed". That's expected: the BSR doesn't sign them.
 | `--log-level` | `TRIBUTARIES_LOG_LEVEL` | `info` |
 | `--demo N` | | Don't serve: one window with N drifting roots. Click to add one. Logs the frame rate. |
 
-Each instance opens its own window. Drag to pan, scroll or pinch to zoom about the
-pointer, and double-click to go back to the home view. Ctrl-C, or Quit from its menu,
+Each instance opens its own window. Drag or scroll with two fingers on a trackpad to
+pan; pinch, or turn a mouse wheel, to zoom about the pointer; and double-click to go
+back to the home view. Ctrl-C, or Quit from its menu,
 unregisters the factory and closes every window.
 
 It is also a library, `NewtonComponent`, which

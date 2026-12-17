@@ -2,7 +2,8 @@ import NewtonCore
 import SwiftUI
 import TributariesUI
 
-/// The fractal, with drag to pan, scroll or pinch to zoom about the pointer, and
+/// The fractal, with drag or trackpad scroll to pan, pinch or a mouse wheel to
+/// zoom about the pointer, and
 /// double-click or double-tap to go back to the home view.
 public struct NewtonView: View {
     let id: String
