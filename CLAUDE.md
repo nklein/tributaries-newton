@@ -31,7 +31,7 @@ Sources/
     Params.swift       the shader's uniforms, and newtonBasin, the method on the CPU
   NewtonComponent/     the library, for macOS and iOS
     Component.swift    makeNewtonSpec(surfaces:), its schema, and NewtonSink
-    NewtonState.swift  roots, settings, and pan/zoom, behind one lock
+    NewtonState.swift  roots, settings, and pan/zoom/rotate, behind one lock
     Shader.swift       the Metal source, compiled at run time
     Renderer.swift     the MTKView delegate: one triangle per frame
     MetalView.swift    MTKView as NSViewRepresentable or UIViewRepresentable
@@ -54,7 +54,8 @@ implements the kit's `Sink`. `NewtonCore` imports neither the kit nor any UI fra
 The sink shows `NewtonView` with `surfaces.show(...)` as a `.content` surface and
 removes it on exit; it never makes a window. The executable passes `TributariesUI`'s
 `WindowSurfaceHost`; the shared app shows a tab. Basin colors come from
-`TributariesUI.IDColor`, and pan and zoom from `ViewTransform` with rotation off.
+`TributariesUI.IDColor`, and pan, zoom, and rotate from `ViewTransform`. The shader
+takes a general affine pixel-to-plane map, so a rotated view needs nothing more.
 `NewtonComponent` uses no AppKit or UIKit in its API, so it builds for iOS: check with
 `xcodebuild -scheme NewtonComponent -destination 'generic/platform=iOS' build`.
 
@@ -71,7 +72,7 @@ removes it on exit; it never makes a window. The executable passes `TributariesU
 A root is zᵢ = x + iy, straight from the input. The home view (`view`) fits the window,
 centered, with square pixels, and y_min at the **top**: y goes down the screen as in
 the unit square every other window uses, so positions from `dots` through a linear
-adapter aren't mirrored. The window's pan and zoom (`NewtonState.transform`) are
+adapter aren't mirrored. The window's pan, zoom, and rotation (`NewtonState.transform`) are
 window state, not configuration; `Reset` and a `Configure` that changes `view` go home.
 
 ### The shader

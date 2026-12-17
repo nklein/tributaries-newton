@@ -28,7 +28,7 @@ public struct NewtonView: View {
                 MetalView(state: state)
                 Color.clear
                     .contentShape(Rectangle())
-                    .viewTransformGestures(transform, options: .init(rotate: false))
+                    .viewTransformGestures(transform)
                     .onTapGesture(coordinateSpace: .local) { point in
                         guard let onTap else { return }
                         let settings = state.settings
