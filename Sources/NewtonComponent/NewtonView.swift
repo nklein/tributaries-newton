@@ -18,6 +18,13 @@ public struct NewtonView: View {
         self.onTap = onTap
     }
 
+    /// How far a pinch or wheel may zoom in. The shader works in 32-bit floats,
+    /// which carry about 7 digits: at the default home view on a phone, a pixel is
+    /// about 0.002 plane units across, so at 1000× it's still several float steps
+    /// wide. Much further, neighboring pixels land on the same plane point and the
+    /// picture turns to blocks of one color, or all black on a basin boundary.
+    static let gestures = ViewTransformGestureOptions(maxScale: 1000)
+
     private var transform: Binding<ViewTransform> {
         Binding(get: { state.transform }, set: { state.transform = $0 })
     }
@@ -28,7 +35,7 @@ public struct NewtonView: View {
                 MetalView(state: state)
                 Color.clear
                     .contentShape(Rectangle())
-                    .viewTransformGestures(transform)
+                    .viewTransformGestures(transform, options: Self.gestures)
                     .onTapGesture(coordinateSpace: .local) { point in
                         guard let onTap else { return }
                         let settings = state.settings
